@@ -1,0 +1,1593 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="googlebot" content="noindex, nofollow">
+  <title>[공모전 시연용 프로토타입] 유니패스 수입부가세 증빙 통합패키지</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "맑은 고딕", "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #333333;
+      background-color: #ffffff;
+      letter-spacing: 0;
+    }
+
+    input, select, button, textarea {
+      font-family: "맑은 고딕", "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      font-size: 12px;
+      color: #4d4c4c;
+    }
+
+    :focus-visible {
+      outline: 2px solid #0346cc;
+      outline-offset: 1px;
+    }
+
+    /* Top Public Demo Disclaimer Banner (Prevents any phishing misunderstanding) */
+    .demo-disclaimer-bar {
+      background: #1f2937;
+      color: #f9fafb;
+      font-size: 12px;
+      padding: 7px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-bottom: 2px solid #d97706;
+    }
+    .demo-badge {
+      display: inline-block;
+      background: #d97706;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: 2px;
+      margin-right: 7px;
+    }
+
+    /* UNIPASS Authentic GNB Header */
+    .mainheader {
+      height: 43px;
+      background: linear-gradient(0deg, #0e2b5e 0%, #16408d 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      color: #ffffff;
+    }
+    .gnb-left {
+      display: flex;
+      align-items: center;
+      height: 100%;
+    }
+    .brand-logo {
+      display: flex;
+      flex-direction: column;
+      margin-right: 22px;
+      line-height: 1.02;
+    }
+    .brand-logo-sub {
+      font-size: 8px;
+      color: #9ec0ff;
+    }
+    .brand-logo-main {
+      font-size: 19px;
+      font-weight: 700;
+      font-style: italic;
+      color: #6ea8fe;
+      letter-spacing: -0.5px;
+    }
+    .gnb-nav {
+      display: flex;
+      height: 100%;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .gnb-nav li {
+      display: flex;
+      align-items: center;
+      padding: 0 14px;
+      font-size: 14px;
+      color: #b4c4d6;
+      cursor: default;
+      height: 100%;
+    }
+    .gnb-nav li.active {
+      background: #ffffff;
+      color: #0346cc;
+      font-weight: 700;
+    }
+    .gnb-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 12px;
+      color: #dbe5f5;
+    }
+    .gnb-search-pill {
+      background: #ffffff;
+      border-radius: 13px;
+      height: 25px;
+      padding: 0 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #777777;
+      width: 155px;
+      font-size: 12px;
+    }
+
+    /* Main Shell */
+    .workspace-shell {
+      display: grid;
+      grid-template-columns: 195px 1fr 50px;
+      min-height: calc(100vh - 76px);
+    }
+
+    /* Left Navigation Bar */
+    .lnb {
+      border-right: 1px solid #dcdcdc;
+      background: #ffffff;
+      padding: 10px 8px;
+    }
+    .lnb-top-box {
+      border: 1px solid #d2d2d2;
+      border-bottom: 2px solid #335db5;
+      background: #ffffff;
+      color: #0346cc;
+      font-size: 15px;
+      font-weight: 700;
+      text-align: center;
+      padding: 11px 6px;
+      margin-bottom: 6px;
+    }
+    .lnb-group {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border: 1px solid #dcdcdc;
+      border-bottom: 0;
+    }
+    .lnb-group > li {
+      border-bottom: 1px solid #dcdcdc;
+      padding: 9px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #333333;
+      background: #ffffff;
+    }
+    .lnb-group > li.open-cat {
+      color: #0346cc;
+      background: #f9f9f9;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .lnb-sub {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-left: 1px solid #dcdcdc;
+      border-right: 1px solid #dcdcdc;
+    }
+    .lnb-sub li {
+      border-bottom: 1px solid #e2e2e2;
+      background: #f3f3f3;
+      padding: 8px 10px 8px 12px;
+      font-size: 12px;
+      color: #333333;
+    }
+    .lnb-sub li.current {
+      color: #0346cc;
+      font-weight: 700;
+      background: #edf2fb;
+    }
+
+    /* Main Content Area */
+    .content-area {
+      padding: 14px 18px 24px 18px;
+      min-width: 0;
+    }
+    .content-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #d8d8d8;
+      padding-bottom: 9px;
+      margin-bottom: 12px;
+    }
+    .title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .content-header h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      color: #335db5;
+    }
+    .fav-star {
+      color: #f5a623;
+      font-size: 17px;
+      line-height: 1;
+    }
+    .breadcrumb {
+      font-size: 12px;
+      color: #828282;
+    }
+    .breadcrumb .current {
+      color: #4574d2;
+      font-weight: 700;
+    }
+
+    .box-tip {
+      background: #fdfae8;
+      border: 1px solid #efe4b0;
+      padding: 9px 14px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      color: #7b5314;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.55;
+    }
+    .icon-bang {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #d87a00;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .req-bar {
+      background: #f7f7f7;
+      border: 1px solid #e5e5e5;
+      padding: 6px 12px;
+      font-size: 12px;
+      color: #4d4c4c;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .req-star {
+      color: #db0000;
+      font-weight: 700;
+    }
+
+    /* Search Box */
+    .search-box {
+      border: 1px solid #d5d5d5;
+      background: #f4f3f3;
+      padding: 8px 14px;
+      margin-bottom: 10px;
+    }
+    .search-tbl {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .search-tbl th {
+      width: 115px;
+      text-align: right;
+      padding: 5px 10px 5px 4px;
+      color: #3a3a3a;
+      font-weight: 700;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    .search-tbl td {
+      padding: 4px 6px;
+      color: #4d4c4c;
+      font-size: 12px;
+      vertical-align: middle;
+    }
+    fieldset.clean-fs {
+      border: 0;
+      margin: 0;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    fieldset.clean-fs legend {
+      position: absolute;
+      clip-path: inset(50%);
+      overflow: hidden;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      border: 0;
+      white-space: nowrap;
+    }
+    .u-input, .u-select {
+      height: 27px;
+      padding: 2px 7px;
+      border: 1px solid #c3c3c3;
+      background: #ffffff;
+      color: #4d4c4c;
+      font-size: 12px;
+      vertical-align: middle;
+    }
+    .u-readonly {
+      border: 1px solid #d2d2d2;
+      background: #e9e9e9;
+      color: #202b43;
+    }
+    .period-btns {
+      display: inline-flex;
+      gap: 2px;
+      margin-left: 4px;
+      vertical-align: middle;
+      flex-wrap: wrap;
+    }
+    .btn-period {
+      height: 27px;
+      padding: 0 9px;
+      border: 1px solid #cccccc;
+      background: #ffffff;
+      color: #4d4c4c;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .btn-period.active {
+      background: #3b69c6;
+      border-color: #2f5bb7;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .search-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .btn-u-reset {
+      height: 32px;
+      padding: 0 15px;
+      border: 0;
+      border-radius: 3px;
+      background: linear-gradient(#878787, #6d6d6d);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-u-submit {
+      height: 32px;
+      padding: 0 18px;
+      border: 0;
+      border-radius: 3px;
+      background: linear-gradient(#557dce, #496fbc);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sec-sub {
+      font-size: 13px;
+      font-weight: 700;
+      color: #333333;
+      margin: 0 0 5px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    table.summary-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid #dcdcdc;
+      border-top: 2px solid #969696;
+      margin-bottom: 14px;
+      font-size: 12px;
+    }
+    table.summary-tbl th {
+      background: #f5f5f5;
+      color: #4d4c4c;
+      font-weight: 400;
+      border: 1px solid #dcdcdc;
+      padding: 5px 6px;
+      text-align: center;
+      line-height: 20px;
+    }
+    table.summary-tbl td {
+      background: #ffffff;
+      color: #333333;
+      border: 1px solid #dcdcdc;
+      padding: 5px 8px;
+      text-align: center;
+      line-height: 20px;
+      font-variant-numeric: tabular-nums;
+    }
+    table.summary-tbl td.num-r {
+      text-align: right;
+      padding-right: 12px;
+    }
+
+    .grid-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-size: 12px;
+      color: #4d4c4c;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .grid-top-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-page-sel {
+      height: 26px;
+      padding: 0 9px;
+      border: 1px solid #c3c3c3;
+      background: #f7f7f7;
+      color: #4d4c4c;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .btn-excel {
+      height: 27px;
+      padding: 0 10px;
+      border: 1px solid #c5c5c5;
+      border-radius: 2px;
+      background: #ffffff;
+      color: #4d4c4c;
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn-excel:hover {
+      background: #f5f7fb;
+      border-color: #93a7d1;
+    }
+    .xls-icon {
+      display: inline-block;
+      width: 13px;
+      height: 13px;
+      background: #2b7a3d;
+      color: #ffffff;
+      font-size: 9px;
+      font-weight: 700;
+      line-height: 13px;
+      text-align: center;
+      border-radius: 1px;
+    }
+
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+    }
+    table.grid-list {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      border: 1px solid #dcdcdc;
+      border-top: 2px solid #969696;
+      border-left: 0;
+      font-size: 12px;
+    }
+    table.grid-list caption {
+      position: absolute;
+      clip-path: inset(50%);
+      overflow: hidden;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      border: 0;
+      white-space: nowrap;
+    }
+    table.grid-list thead tr th {
+      background: #f5f5f5;
+      color: #4d4c4c;
+      border-left: 1px solid #dcdcdc;
+      border-bottom: 1px solid #dcdcdc;
+      padding: 4px 6px;
+      line-height: 21px;
+      font-weight: 400;
+      text-align: center;
+      white-space: nowrap;
+    }
+    table.grid-list tbody tr th,
+    table.grid-list tbody tr td {
+      background: #ffffff;
+      color: #4d4c4c;
+      border-left: 1px solid #dcdcdc;
+      border-bottom: 1px solid #e5e5e5;
+      padding: 4px 6px;
+      line-height: 22px;
+      font-weight: 400;
+      text-align: center;
+      white-space: nowrap;
+    }
+    table.grid-list tbody tr:nth-child(even) th,
+    table.grid-list tbody tr:nth-child(even) td {
+      background: #fafafa;
+    }
+    table.grid-list td.num-cell {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      padding-right: 8px;
+    }
+    table.grid-list td.left-cell {
+      text-align: left;
+      padding-left: 8px;
+    }
+    .decl-link {
+      color: #335db5;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    .tax-preview-link {
+      display: inline-block;
+      margin-left: 4px;
+      font-size: 11px;
+      color: #16408d;
+      background: #edf2fb;
+      border: 1px solid #bfd1f5;
+      padding: 0 4px;
+      border-radius: 2px;
+      text-decoration: none;
+    }
+    .tax-preview-link:hover {
+      background: #dce7fa;
+    }
+    input[type="checkbox"], input[type="radio"] {
+      accent-color: #2b5fc7;
+      vertical-align: middle;
+      margin: 0;
+    }
+
+    .btn-total {
+      border-top: 1px solid #969696;
+      margin-top: 14px;
+      padding-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn-total-note {
+      font-size: 12px;
+      color: #4d4c4c;
+    }
+    .btn-total-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .btn-u-gray {
+      height: 32px;
+      line-height: 30px;
+      padding: 0 14px;
+      border: 1px solid #a5a5a5;
+      border-radius: 3px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #424242;
+      box-shadow: 1px 1px 1px #d8d8d8;
+      background: linear-gradient(#f9f9f9, #e6e6e6);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-u-blue {
+      height: 32px;
+      line-height: 30px;
+      padding: 0 16px;
+      border: 1px solid #3960ae;
+      border-radius: 3px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+      box-shadow: 1px 1px 1px #d8d8d8;
+      background: linear-gradient(#557dce, #496fbc);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .quick-bar {
+      background: #3b3f48;
+      color: #e4e7ec;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 8px;
+      font-size: 11px;
+      text-align: center;
+    }
+    .quick-item {
+      width: 100%;
+      padding: 11px 3px;
+      border-bottom: 1px solid #4d525d;
+      line-height: 1.25;
+      color: #d7dce3;
+    }
+
+    dialog:modal {
+      overscroll-behavior: contain;
+    }
+    dialog::backdrop {
+      background-color: rgba(0, 0, 0, 0.42);
+    }
+    dialog#pkg-modal {
+      border: 2px solid #16408d;
+      border-radius: 0;
+      padding: 0;
+      width: min(880px, 94vw);
+      max-height: 92vh;
+      color: #333333;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      background: #ffffff;
+    }
+    .pop-header {
+      height: 38px;
+      background: #16408d;
+      color: #ffffff;
+      padding: 0 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .pop-header h1 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .pop-close-btn {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.55);
+      color: #ffffff;
+      height: 24px;
+      padding: 0 9px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .pop-body {
+      padding: 16px 18px;
+      background: #ffffff;
+      overflow-y: auto;
+      max-height: calc(92vh - 96px);
+    }
+    .pop-sub-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #335db5;
+      margin: 0 0 6px 0;
+    }
+    table.table-left {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: 2px solid #969696;
+      border-right: 1px solid #dcdcdc;
+      margin-bottom: 14px;
+      font-size: 12px;
+    }
+    table.table-left th {
+      width: 155px;
+      background: #f5f5f5;
+      color: #4d4c4c;
+      font-weight: 700;
+      border-left: 1px solid #dcdcdc;
+      border-bottom: 1px solid #dcdcdc;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: middle;
+    }
+    table.table-left td {
+      background: #ffffff;
+      color: #4d4c4c;
+      border-left: 1px solid #dcdcdc;
+      border-bottom: 1px solid #dcdcdc;
+      padding: 7px 12px;
+      line-height: 1.65;
+    }
+    .dir-preview {
+      border: 1px solid #c8c8c8;
+      background: #fafafa;
+      padding: 10px 14px;
+      font-size: 12px;
+      line-height: 1.65;
+      color: #333333;
+      max-height: 240px;
+      overflow-y: auto;
+    }
+    .dir-row {
+      padding-left: 14px;
+    }
+    .dir-row.sub {
+      padding-left: 34px;
+      color: #4d4c4c;
+    }
+    .pop-footer {
+      border-top: 1px solid #dcdcdc;
+      background: #f5f5f5;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    @media (max-width: 960px) {
+      .workspace-shell {
+        grid-template-columns: 1fr;
+      }
+      .lnb, .quick-bar, .gnb-nav, .gnb-right {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-disclaimer-bar" role="note" aria-label="시연용 프로토타입 안내">
+    <div>
+      <span class="demo-badge">공모전 시연용</span>
+      <strong>[2026 유니패스 개선 아이디어 공모전 가상 프로토타입]</strong>
+      실제 관세청 유니패스 사이트가 아니며, 가상 데이터((주)대한무역)로 원클릭 ZIP 패키징·폴더 자동분류 기능을 직접 다운로드 시연해 볼 수 있는 모의 화면입니다.
+    </div>
+    <div style="color:#d1d5db; font-size:11.5px;">검색 차단 적용(noindex) · 외부 전송 없음</div>
+  </div>
+
+  <header class="mainheader">
+    <div class="gnb-left">
+      <div class="brand-logo">
+        <span class="brand-logo-sub">Korea Customs e-Clearance System (Demo)</span>
+        <span class="brand-logo-main">UNI-PASS</span>
+      </div>
+      <ul class="gnb-nav">
+        <li class="active">전자신고</li>
+        <li>전자납부</li>
+        <li>업무지원</li>
+        <li>정보조회</li>
+        <li>고객센터</li>
+        <li>통관단일창구</li>
+        <li>AEO</li>
+      </ul>
+    </div>
+    <div class="gnb-right">
+      <div class="gnb-search-pill"><span>통합검색</span><span>검색</span></div>
+      <span>[시연 세션] 59분 18초</span>
+      <span>My메뉴</span>
+      <span>사이트맵</span>
+      <strong>MY</strong>
+    </div>
+  </header>
+
+  <div class="workspace-shell">
+    <nav class="lnb" aria-label="전자신고 좌측 메뉴">
+      <div class="lnb-top-box">전자신고</div>
+      <ul class="lnb-group">
+        <li>신고서작성</li>
+        <li>임시문서함</li>
+        <li>처리현황</li>
+        <li>통지현황</li>
+        <li>첨부서류 사후제출</li>
+        <li class="open-cat"><span>통관서식출력</span><span>▴</span></li>
+      </ul>
+      <ul class="lnb-sub">
+        <li>· 수입신고필증</li>
+        <li class="current">· 수입부가세 증빙 통합패키지</li>
+        <li>· 수출신고필증</li>
+        <li>· 영문 수출신고필증</li>
+        <li>· 납세고지(통보)서</li>
+        <li>· 세금계산서(개별)</li>
+        <li>· 세금계산서(일괄)</li>
+        <li>· 세금계산서(월별납부)</li>
+      </ul>
+    </nav>
+
+    <main class="content-area" id="content">
+      <div class="content-header">
+        <div class="title-wrap">
+          <h1 id="page-title">수입부가세 증빙 통합패키지</h1>
+          <span class="fav-star" aria-hidden="true">★</span>
+        </div>
+        <div class="breadcrumb">
+          Home &gt; 전자신고 &gt; 통관서식출력 &gt; <span class="current">수입부가세 증빙 통합패키지</span>
+        </div>
+      </div>
+
+      <div class="box-tip">
+        <span class="icon-bang" aria-hidden="true">!</span>
+        <div>
+          ※ 수입신고번호를 기준으로 수입신고필증과 전자수입세금계산서(익월 납부·발급 건 자동추적 포함)를 1:1 매칭하여 건별 표준 폴더(ZIP) 및 요약 명세서로 일괄 제공합니다.<br>
+          <strong>[시연 체험 안내]</strong> 아래 목록의 <u>수입신고번호</u> 또는 세금계산서 작성일 옆 <strong>[보기]</strong>를 클릭하면 워터마크가 적용된 가상 서식 PDF를 열람할 수 있으며, <strong>[부가세 증빙 통합패키지(ZIP) 저장]</strong>을 클릭하면 선택 옵션대로 묶인 실제 ZIP 압축파일을 다운로드할 수 있습니다.
+        </div>
+      </div>
+
+      <div class="req-bar">
+        <span><span class="req-star">*</span> 표시가 있는 항목은 필수 입력사항입니다.</span>
+        <span>시연용 가상 기업 로그인: <strong>(주)대한무역</strong></span>
+      </div>
+
+      <form id="vat-search-form" aria-labelledby="page-title">
+        <div class="search-box">
+          <table class="search-tbl">
+            <tbody>
+              <tr>
+                <th scope="row"><span class="req-star">*</span>신고인구분</th>
+                <td>
+                  <fieldset class="clean-fs">
+                    <legend>신고인구분 선택</legend>
+                    <span>
+                      <input type="radio" id="id-biz" name="idType" value="biz" checked>
+                      <label for="id-biz">사업자(주민)등록번호 :</label>
+                      <input type="text" id="biz-no" name="bizNo" value="123-45-67890" readonly class="u-input u-readonly" style="width:125px;">
+                    </span>
+                    <span style="margin-left:8px;">
+                      <input type="radio" id="id-code" name="idType" value="code">
+                      <label for="id-code">통관고유부호 :</label>
+                      <select id="customs-code" name="customsCode" class="u-select" style="width:140px;" aria-label="통관고유부호 선택">
+                        <option value="1">대한무역1234567</option>
+                      </select>
+                    </span>
+                  </fieldset>
+                </td>
+                <th scope="row">과세유형</th>
+                <td>
+                  <label for="tax-filter" style="margin-right:4px;">조회대상 :</label>
+                  <select id="tax-filter" name="taxFilter" class="u-select" style="width:185px;">
+                    <option value="ALL" selected>전체 (과세 + 면세 통합)</option>
+                    <option value="TAXABLE">과세 (세금계산서 발급대상)</option>
+                    <option value="EXEMPT">면세 (계산서 대상·부가세 0원)</option>
+                  </select>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="req-star">*</span>검색기간</th>
+                <td colspan="3">
+                  <fieldset class="clean-fs">
+                    <legend>기준일자 선택</legend>
+                    <span>
+                      <input type="radio" id="dt-accept" name="dateBasis" value="accept" checked>
+                      <label for="dt-accept">수리일자</label>
+                    </span>
+                    <span>
+                      <input type="radio" id="dt-issue" name="dateBasis" value="issue">
+                      <label for="dt-issue">세금계산서 작성일 :</label>
+                    </span>
+                  </fieldset>
+                  <label for="start-dt" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;">시작일자</label>
+                  <input type="date" id="start-dt" name="startDt" value="2026-07-01" required class="u-input" style="width:125px; margin-left:4px;">
+                  <span>~</span>
+                  <label for="end-dt" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;">종료일자</label>
+                  <input type="date" id="end-dt" name="endDt" value="2026-09-30" required class="u-input" style="width:125px;">
+                  <div class="period-btns" role="group" aria-label="과세기간 선택">
+                    <button type="button" class="btn-period" data-label="2026년 8월" data-start="2026-08-01" data-end="2026-08-31">1개월</button>
+                    <button type="button" class="btn-period" data-label="2026년 1기 예정" data-start="2026-01-01" data-end="2026-03-31">1기예정</button>
+                    <button type="button" class="btn-period" data-label="2026년 1기 확정" data-start="2026-04-01" data-end="2026-06-30">1기확정</button>
+                    <button type="button" class="btn-period active" data-label="2026년 2기 예정" data-start="2026-07-01" data-end="2026-09-30">2기예정</button>
+                    <button type="button" class="btn-period" data-label="2026년 2기 확정" data-start="2026-10-01" data-end="2026-12-31">2기확정</button>
+                  </div>
+                  <span style="margin-left:12px;">
+                    <input type="checkbox" id="chk-cross" name="crossMonth" value="Y" checked>
+                    <label for="chk-cross">익월 납부(작성일 시차) 세금계산서 자동포함</label>
+                  </span>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">상세조건</th>
+                <td colspan="3">
+                  <label for="decl-no">수입신고번호 :</label>
+                  <input type="text" id="decl-no" name="impDclrNo" placeholder="예: 12345-26-" class="u-input" style="width:170px; margin-right:16px;">
+                  <label for="bl-no">무역거래처 :</label>
+                  <input type="text" id="bl-no" name="partnerFilter" placeholder="거래처명 검색" class="u-input" style="width:155px; margin-right:16px;">
+                  <label for="folder-rule-inline">폴더분류 규칙 :</label>
+                  <select id="folder-rule-inline" name="folderRulePreview" class="u-select" style="width:270px;">
+                    <option value="DATE_KRW" selected>[신고일(YYMMDD)]_[총과세가격(원)] (세무신고 표준)</option>
+                    <option value="DATE_DECL">[신고일(YYMMDD)]_[수입신고번호]</option>
+                    <option value="FLAT">단일 폴더 내 파일명 접두어로 일괄 저장</option>
+                  </select>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="search-footer">
+          <button type="button" class="btn-u-reset" id="btn-reset-form">초기화</button>
+          <button type="submit" class="btn-u-submit">조회</button>
+        </div>
+      </form>
+
+      <div class="sec-sub">
+        <span id="summary-heading">조회 집계 내역 (2026년 2기 예정 : 2026-07-01 ~ 2026-09-30)</span>
+      </div>
+      <table class="summary-tbl" aria-label="조회 기간 부가세 증빙 집계 내역">
+        <thead>
+          <tr>
+            <th scope="col">총 조회건수</th>
+            <th scope="col">과세(세금계산서 발급)</th>
+            <th scope="col">면세(계산서 대상)</th>
+            <th scope="col">익월납부 자동연결</th>
+            <th scope="col">55.총과세가격 합계(원)</th>
+            <th scope="col">공제대상 부가세액 합계(원)</th>
+            <th scope="col">패키지 수록 서식</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td id="sum-total">8 건</td>
+            <td id="sum-taxable">7 건</td>
+            <td id="sum-exempt">1 건</td>
+            <td id="sum-cross">2 건</td>
+            <td class="num-r" id="sum-krw">34,347,262</td>
+            <td class="num-r" id="sum-vat">3,401,500</td>
+            <td id="sum-docs">필증 8건 · 세금계산서 7건</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="grid-top-bar">
+        <div class="grid-top-left">
+          <span>전체 <strong id="selected-cnt">8</strong> 건</span>
+          <label for="page-sz" style="margin-left:10px;">페이지당</label>
+          <select id="page-sz" class="u-select" style="width:62px; height:26px;">
+            <option value="10" selected>10</option>
+            <option value="20">20</option>
+            <option value="50">50</option>
+          </select>
+          <button type="button" class="btn-page-sel">선택</button>
+        </div>
+        <div>
+          <button type="button" class="btn-excel" id="btn-excel-summary">
+            <span class="xls-icon" aria-hidden="true">X</span>
+            <span>조회내역 엑셀 다운로드 (.xlsx)</span>
+          </button>
+        </div>
+      </div>
+
+      <div tabindex="0" role="region" aria-labelledby="grid-caption" class="table-wrapper">
+        <table class="grid-list" id="vat-grid">
+          <caption id="grid-caption">수입신고필증 및 수입세금계산서 통합 조회 목록</caption>
+          <thead>
+            <tr>
+              <th scope="col" rowspan="2" style="width:30px;">
+                <input type="checkbox" id="chk-all" checked aria-label="전체 행 선택">
+              </th>
+              <th scope="col" rowspan="2" style="width:34px;">No</th>
+              <th scope="colgroup" colspan="2">패키지 출력서식</th>
+              <th scope="col" rowspan="2">수입신고번호 (필증 열람)</th>
+              <th scope="col" rowspan="2">수리일자</th>
+              <th scope="col" rowspan="2">세금계산서 작성일 (열람)</th>
+              <th scope="col" rowspan="2">무역거래처</th>
+              <th scope="col" rowspan="2">총과세가격(원)</th>
+              <th scope="col" rowspan="2">부가세액(원)</th>
+              <th scope="col" rowspan="2">과세구분</th>
+              <th scope="col" rowspan="2">매칭상태</th>
+              <th scope="col" rowspan="2">생성폴더명 / 비고</th>
+            </tr>
+            <tr>
+              <th scope="col" style="width:58px;">
+                <input type="checkbox" id="chk-all-imp" checked aria-label="필증 전체 선택">
+                <label for="chk-all-imp">필증</label>
+              </th>
+              <th scope="col" style="width:86px;">
+                <input type="checkbox" id="chk-all-tax" checked aria-label="세금계산서 전체 선택">
+                <label for="chk-all-tax">세금계산서</label>
+              </th>
+            </tr>
+          </thead>
+          <tbody id="vat-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="btn-total">
+        <div class="btn-total-note" id="live-status" role="status" aria-live="polite">
+          * 선택된 항목(필증 8건, 세금계산서 7건)을 건별 표준 폴더 및 요약 명세서로 일괄 압축(ZIP)합니다.
+        </div>
+        <div class="btn-total-group">
+          <button type="button" class="btn-u-gray" id="btn-dl-imp-only">필증 ZIP저장</button>
+          <button type="button" class="btn-u-gray" id="btn-dl-tax-only">세금계산서 ZIP저장</button>
+          <button type="button" class="btn-u-blue" id="btn-open-pkg-modal">
+            부가세 증빙 통합패키지(ZIP) 저장
+          </button>
+        </div>
+      </div>
+
+      <div class="box-tip" style="margin-top:14px; margin-bottom:0;">
+        <span class="icon-bang" aria-hidden="true">!</span>
+        <div>
+          <strong>※ 전자세금계산서 및 통합패키지 출력 안내사항</strong><br>
+          - 국세청 표준전자세금계산서 및 전자수입계산서(면세)의 법적 교부는 기존과 동일하게 전자문서함으로 전송됩니다.<br>
+          - 면세 수입 건(부가세 0원)은 세금계산서 출력 체크박스가 자동 비활성화되며, 요약 명세서에 '계산서 대상(면세)'으로 표기됩니다.
+        </div>
+      </div>
+    </main>
+
+    <aside class="quick-bar" aria-label="우측 빠른 메뉴">
+      <div class="quick-item">시연종료</div>
+      <div class="quick-item">첨부서류<br>사후제출</div>
+      <div class="quick-item">처리현황</div>
+      <div class="quick-item">임시문서<br>함</div>
+      <div class="quick-item">수입화물<br>진행정보</div>
+      <div class="quick-item">세금계산<br>서(개별)</div>
+      <div class="quick-item">수입신고<br>필증</div>
+    </aside>
+  </div>
+
+  <!-- Native Modal Dialog -->
+  <dialog id="pkg-modal" aria-labelledby="pkg-modal-title">
+    <div class="pop-header">
+      <h1 id="pkg-modal-title">부가세 증빙 통합패키지(ZIP) 저장 옵션</h1>
+      <button type="button" class="pop-close-btn" id="btn-close-modal" aria-label="팝업 닫기">닫기</button>
+    </div>
+    <div class="pop-body">
+      <div class="pop-sub-title">1. 폴더 분류 및 포함 서식 설정</div>
+      <table class="table-left">
+        <tbody>
+          <tr>
+            <th scope="row">폴더 생성 규칙</th>
+            <td>
+              <fieldset class="clean-fs" style="display:block;">
+                <legend>폴더 생성 규칙 선택</legend>
+                <div>
+                  <input type="radio" id="opt-f1" name="pkgFolderRule" value="DATE_KRW" checked>
+                  <label for="opt-f1"><strong>[신고일(YYMMDD)]_[총과세가격(원화)]</strong> 건별 폴더 생성 (세무대리인 전달 표준 / 예: 260824_605,374/)</label>
+                </div>
+                <div>
+                  <input type="radio" id="opt-f2" name="pkgFolderRule" value="DATE_DECL">
+                  <label for="opt-f2">[신고일(YYMMDD)]_[수입신고번호] 건별 폴더 생성 (예: 260824_12345-26-000006M/)</label>
+                </div>
+                <div>
+                  <input type="radio" id="opt-f3" name="pkgFolderRule" value="FLAT">
+                  <label for="opt-f3">하위 폴더 없이 단일 압축파일 내 파일명 접두어로 일괄 저장</label>
+                </div>
+              </fieldset>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">일괄 수록 대상</th>
+            <td>
+              <div>
+                <input type="checkbox" id="inc-imp" checked>
+                <label for="inc-imp" id="lbl-inc-imp">수입신고필증 PDF (8건 / 파일명: 수입신고필증_{신고번호}.pdf)</label>
+              </div>
+              <div>
+                <input type="checkbox" id="inc-tax" checked>
+                <label for="inc-tax" id="lbl-inc-tax">전자수입세금계산서 PDF (과세 7건 · OZ Report 개별 인쇄 생략)</label>
+              </div>
+              <div>
+                <input type="checkbox" id="inc-xlsx" checked>
+                <label for="inc-xlsx">수입부가세 증빙 수록내역 요약 명세서 (.xlsx) 최상위 폴더 동봉</label>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="pop-sub-title">2. 생성 압축파일(ZIP) 내부 폴더 구조 미리보기 (선택 옵션 실시간 반영)</div>
+      <div class="dir-preview" id="dir-preview" aria-label="압축파일 내부 폴더 구조 미리보기"></div>
+    </div>
+    <div class="pop-footer">
+      <span id="modal-dl-msg" style="font-size:12px; color:#4d4c4c;">* 선택 건수: 총 8건 (가상 샘플 ZIP 생성 준비 완료)</span>
+      <div class="btn-total-group">
+        <button type="button" class="btn-u-gray" id="btn-cancel-modal">취소</button>
+        <button type="button" class="btn-u-blue" id="btn-trigger-zip">PDF 패키지 다운로드 (.zip)</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      const SAMPLE_ROWS = [
+        { no: 1, decl: '12345-26-000001M', accept: '2026-07-01', issue: '2026-07-02', partner: 'ALPHA ELECTRONICS LTD.', krw: 431400, vat: 43140, taxType: '과세', status: '1:1 매칭완료', yymmdd: '260701', cross: false },
+        { no: 2, decl: '12345-26-000002M', accept: '2026-07-03', issue: '-', partner: 'BETA PRECISION CO.', krw: 332088, vat: 0, taxType: '면세', status: '면세(필증 단독)', yymmdd: '260703', cross: false },
+        { no: 3, decl: '12345-26-000003M', accept: '2026-07-20', issue: '2026-07-21', partner: 'GAMMA INDUSTRIAL INC.', krw: 2389708, vat: 238970, taxType: '과세', status: '1:1 매칭완료', yymmdd: '260720', cross: false },
+        { no: 4, decl: '12345-26-000004M', accept: '2026-08-15', issue: '2026-08-17', partner: 'DELTA METAL WORKS LTD.', krw: 10719596, vat: 1071950, taxType: '과세', status: '1:1 매칭완료', yymmdd: '260815', cross: false },
+        { no: 5, decl: '12345-26-000005M', accept: '2026-08-19', issue: '2026-08-20', partner: 'EPSILON MOTOR CORP.', krw: 14902921, vat: 1490290, taxType: '과세', status: '1:1 매칭완료', yymmdd: '260819', cross: false },
+        { no: 6, decl: '12345-26-000006M', accept: '2026-08-24', issue: '2026-09-03', partner: 'ZETA COMPONENTS HK LTD.', krw: 605374, vat: 60530, taxType: '과세', status: '익월납부 매칭', yymmdd: '260824', cross: true },
+        { no: 7, decl: '12345-26-000007M', accept: '2026-09-22', issue: '2026-09-23', partner: 'ETA ROBOTICS CO., LTD.', krw: 4090970, vat: 409090, taxType: '과세', status: '1:1 매칭완료', yymmdd: '260922', cross: false },
+        { no: 8, decl: '12345-26-000008M', accept: '2026-09-29', issue: '2026-10-02', partner: 'THETA TEXTILE CO., LTD.', krw: 875205, vat: 87530, taxType: '과세', status: '익월납부 매칭', yymmdd: '260929', cross: true }
+      ];
+
+      // Row interactive selection state
+      const state = SAMPLE_ROWS.map((r) => ({
+        ...r,
+        selected: true,
+        impChecked: true,
+        taxChecked: r.vat > 0
+      }));
+
+      // Pure JS IEEE 802.3 CRC32 + UTF-8 ZIP Packager (STORE, Bit Flag 0x0800 for Korean filenames)
+      const CRC_TABLE = (() => {
+        const tbl = new Uint32Array(256);
+        for (let i = 0; i < 256; i++) {
+          let c = i;
+          for (let k = 0; k < 8; k++) {
+            c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+          }
+          tbl[i] = c >>> 0;
+        }
+        return tbl;
+      })();
+
+      function crc32(bytes) {
+        let crc = 0xFFFFFFFF;
+        for (let i = 0; i < bytes.length; i++) {
+          crc = CRC_TABLE[(crc ^ bytes[i]) & 0xFF] ^ (crc >>> 8);
+        }
+        return (crc ^ 0xFFFFFFFF) >>> 0;
+      }
+
+      function createZipBlob(entries) {
+        const enc = new TextEncoder();
+        const now = new Date();
+        const dosTime = ((now.getHours() & 0x1F) << 11) | ((now.getMinutes() & 0x3F) << 5) | ((now.getSeconds() >> 1) & 0x1F);
+        const dosDate = (((Math.max(1980, now.getFullYear()) - 1980) & 0x7F) << 9) | (((now.getMonth() + 1) & 0x0F) << 5) | (now.getDate() & 0x1F);
+
+        const localParts = [];
+        const centralParts = [];
+        let offset = 0;
+
+        for (const entry of entries) {
+          const nameBytes = enc.encode(entry.name);
+          const dataBytes = entry.data instanceof Uint8Array ? entry.data : new Uint8Array(entry.data);
+          const crc = crc32(dataBytes);
+
+          // Local File Header (30 bytes + nameBytes.length)
+          const lf = new ArrayBuffer(30 + nameBytes.length);
+          const lv = new DataView(lf);
+          lv.setUint32(0, 0x04034B50, true);
+          lv.setUint16(4, 20, true);      // Version needed
+          lv.setUint16(6, 0x0800, true);  // UTF-8 filename flag
+          lv.setUint16(8, 0, true);       // STORE
+          lv.setUint16(10, dosTime, true);
+          lv.setUint16(12, dosDate, true);
+          lv.setUint32(14, crc, true);
+          lv.setUint32(18, dataBytes.length, true);
+          lv.setUint32(22, dataBytes.length, true);
+          lv.setUint16(26, nameBytes.length, true);
+          lv.setUint16(28, 0, true);
+          new Uint8Array(lf, 30).set(nameBytes);
+
+          localParts.push(new Uint8Array(lf), dataBytes);
+
+          // Central Directory Header (46 bytes + nameBytes.length)
+          const cd = new ArrayBuffer(46 + nameBytes.length);
+          const cv = new DataView(cd);
+          cv.setUint32(0, 0x02014B50, true);
+          cv.setUint16(4, 20, true);      // Version made by
+          cv.setUint16(6, 20, true);      // Version needed
+          cv.setUint16(8, 0x0800, true);  // UTF-8 filename flag
+          cv.setUint16(10, 0, true);      // STORE
+          cv.setUint16(12, dosTime, true);
+          cv.setUint16(14, dosDate, true);
+          cv.setUint32(16, crc, true);
+          cv.setUint32(20, dataBytes.length, true);
+          cv.setUint32(24, dataBytes.length, true);
+          cv.setUint16(28, nameBytes.length, true);
+          cv.setUint16(30, 0, true);
+          cv.setUint16(32, 0, true);
+          cv.setUint16(34, 0, true);
+          cv.setUint16(36, 0, true);
+          cv.setUint32(38, 0, true);
+          cv.setUint32(42, offset, true);
+          new Uint8Array(cd, 46).set(nameBytes);
+
+          centralParts.push(new Uint8Array(cd));
+          offset += 30 + nameBytes.length + dataBytes.length;
+        }
+
+        const cdSize = centralParts.reduce((s, p) => s + p.length, 0);
+        const eocd = new ArrayBuffer(22);
+        const ev = new DataView(eocd);
+        ev.setUint32(0, 0x06054B50, true);
+        ev.setUint16(4, 0, true);
+        ev.setUint16(6, 0, true);
+        ev.setUint16(8, entries.length, true);
+        ev.setUint16(10, entries.length, true);
+        ev.setUint32(12, cdSize, true);
+        ev.setUint32(16, offset, true);
+        ev.setUint16(20, 0, true);
+
+        return new Blob([...localParts, ...centralParts, new Uint8Array(eocd)], { type: 'application/zip' });
+      }
+
+      function triggerDownloadBlob(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+      }
+
+      function fmtNum(n) {
+        return Number(n).toLocaleString('en-US');
+      }
+
+      function getFolderName(row, rule) {
+        if (rule === 'DATE_KRW') {
+          return `${row.yymmdd}_${fmtNum(row.krw)}` + (row.vat === 0 ? '_면세' : '');
+        }
+        if (rule === 'DATE_DECL') {
+          return `${row.yymmdd}_${row.decl}`;
+        }
+        return '';
+      }
+
+      function getVisibleRows() {
+        const taxVal = document.getElementById('tax-filter').value;
+        const declQ = document.getElementById('decl-no').value.trim().toLowerCase();
+        const partnerQ = document.getElementById('bl-no').value.trim().toLowerCase();
+        return state.filter((row) => {
+          if (taxVal === 'TAXABLE' && row.vat === 0) return false;
+          if (taxVal === 'EXEMPT' && row.vat > 0) return false;
+          if (declQ && !row.decl.toLowerCase().includes(declQ)) return false;
+          if (partnerQ && !row.partner.toLowerCase().includes(partnerQ)) return false;
+          return true;
+        });
+      }
+
+      function getFolderRule() {
+        return document.getElementById('folder-rule-inline').value;
+      }
+
+      function setFolderRule(rule) {
+        document.getElementById('folder-rule-inline').value = rule;
+        const radio = document.querySelector(`input[name="pkgFolderRule"][value="${rule}"]`);
+        if (radio) radio.checked = true;
+      }
+
+      function renderGridAndSummary() {
+        const visible = getVisibleRows();
+        const includeCross = document.getElementById('chk-cross').checked;
+        const rule = getFolderRule();
+        const tbody = document.getElementById('vat-tbody');
+        tbody.innerHTML = '';
+
+        let totalKrw = 0, totalVat = 0, taxableCnt = 0, exemptCnt = 0, crossCnt = 0;
+        let selImpCnt = 0, selTaxCnt = 0;
+
+        for (const r of visible) {
+          const taxMissingByCross = r.cross && !includeCross;
+          const hasTaxDoc = r.vat > 0 && !taxMissingByCross;
+
+          totalKrw += r.krw;
+          totalVat += hasTaxDoc ? r.vat : 0;
+          if (r.vat > 0) taxableCnt++; else exemptCnt++;
+          if (r.cross && includeCross) crossCnt++;
+
+          if (r.selected && r.impChecked) selImpCnt++;
+          if (r.selected && hasTaxDoc && r.taxChecked) selTaxCnt++;
+
+          const tr = document.createElement('tr');
+          const folderDisp = rule === 'FLAT'
+            ? `(일괄접두어) ${r.yymmdd}_${r.decl}`
+            : (r.vat === 0 ? `${r.yymmdd}_${fmtNum(r.krw)}_면세` : (rule === 'DATE_KRW' ? `${r.yymmdd}_${fmtNum(r.krw)}${r.cross && includeCross ? ' (익월납부)' : ''}` : `${r.yymmdd}_${r.decl}`));
+
+          const issueCellHtml = hasTaxDoc
+            ? `${r.issue} <a class="tax-preview-link" href="./samples/tax_${r.decl}.pdf" target="_blank" rel="noopener">보기</a>`
+            : (taxMissingByCross ? '<span style="color:#c00;">미매칭(체크해제)</span>' : '-');
+
+          const statusDisp = r.vat === 0
+            ? '면세(필증 단독)'
+            : (taxMissingByCross ? '<span style="color:#c00;">익월분 누락</span>' : r.status);
+
+          tr.innerHTML = `
+            <td><input type="checkbox" class="row-chk" data-no="${r.no}" ${r.selected ? 'checked' : ''} aria-label="${r.no}번 행 선택"></td>
+            <td>${r.no}</td>
+            <td><input type="checkbox" class="imp-chk" data-no="${r.no}" ${r.impChecked ? 'checked' : ''} aria-label="${r.no}번 필증 선택"></td>
+            <td><input type="checkbox" class="tax-chk" data-no="${r.no}" ${!hasTaxDoc ? 'disabled' : (r.taxChecked ? 'checked' : '')} aria-label="${r.no}번 세금계산서 선택"></td>
+            <th scope="row"><a class="decl-link" href="./samples/imp_${r.decl}.pdf" target="_blank" rel="noopener" title="클릭하여 가상 수입신고필증 PDF 열기">${r.decl}</a></th>
+            <td>${r.accept}</td>
+            <td>${issueCellHtml}</td>
+            <td class="left-cell">${r.partner}</td>
+            <td class="num-cell">${fmtNum(r.krw)}</td>
+            <td class="num-cell">${fmtNum(r.vat)}</td>
+            <td>${r.taxType}</td>
+            <td>${statusDisp}</td>
+            <td class="left-cell">${folderDisp}</td>
+          `;
+          tbody.appendChild(tr);
+        }
+
+        document.getElementById('sum-total').textContent = `${visible.length} 건`;
+        document.getElementById('sum-taxable').textContent = `${taxableCnt} 건`;
+        document.getElementById('sum-exempt').textContent = `${exemptCnt} 건`;
+        document.getElementById('sum-cross').textContent = includeCross ? `${crossCnt} 건` : '0 건 (미포함)';
+        document.getElementById('sum-krw').textContent = fmtNum(totalKrw);
+        document.getElementById('sum-vat').textContent = fmtNum(totalVat);
+        const visibleTaxDocs = visible.filter((r) => r.vat > 0 && !(r.cross && !includeCross)).length;
+        document.getElementById('sum-docs').textContent = `필증 ${visible.length}건 · 세금계산서 ${visibleTaxDocs}건`;
+
+        const selRows = visible.filter((r) => r.selected);
+        document.getElementById('selected-cnt').textContent = String(selRows.length);
+        document.getElementById('live-status').textContent =
+          `* 선택된 항목(필증 ${selImpCnt}건, 세금계산서 ${selTaxCnt}건)을 건별 표준 폴더 및 요약 명세서로 일괄 압축(ZIP)합니다.`;
+
+        document.getElementById('lbl-inc-imp').textContent = `수입신고필증 PDF (${selImpCnt}건 / 파일명: 수입신고필증_{신고번호}.pdf)`;
+        document.getElementById('lbl-inc-tax').textContent = `전자수입세금계산서 PDF (과세 ${selTaxCnt}건 · OZ Report 개별 인쇄 생략)`;
+
+        bindRowEvents();
+        if (document.getElementById('pkg-modal').open) {
+          renderModalPreview();
+        }
+      }
+
+      function bindRowEvents() {
+        document.querySelectorAll('.row-chk').forEach((el) => {
+          el.addEventListener('change', () => {
+            const no = Number(el.dataset.no);
+            const st = state.find((x) => x.no === no);
+            if (st) st.selected = el.checked;
+            renderGridAndSummary();
+          });
+        });
+        document.querySelectorAll('.imp-chk').forEach((el) => {
+          el.addEventListener('change', () => {
+            const no = Number(el.dataset.no);
+            const st = state.find((x) => x.no === no);
+            if (st) st.impChecked = el.checked;
+            renderGridAndSummary();
+          });
+        });
+        document.querySelectorAll('.tax-chk').forEach((el) => {
+          el.addEventListener('change', () => {
+            const no = Number(el.dataset.no);
+            const st = state.find((x) => x.no === no);
+            if (st) st.taxChecked = el.checked;
+            renderGridAndSummary();
+          });
+        });
+      }
+
+      function buildPackageManifest() {
+        const visible = getVisibleRows().filter((r) => r.selected);
+        const includeCross = document.getElementById('chk-cross').checked;
+        const rule = getFolderRule();
+        const incImp = document.getElementById('inc-imp').checked;
+        const incTax = document.getElementById('inc-tax').checked;
+        const incXlsx = document.getElementById('inc-xlsx').checked;
+
+        const manifest = [];
+        if (incXlsx) {
+          manifest.push({
+            zipPath: '00_수입부가세_증빙패키지_요약명세서.xlsx',
+            url: './samples/summary_2026_2q_pre.xlsx',
+            label: `00_수입부가세_증빙패키지_요약명세서.xlsx (선택 ${visible.length}건 요약)`
+          });
+        }
+        const folderGroups = [];
+        for (const r of visible) {
+          const taxAllowed = incTax && r.taxChecked && r.vat > 0 && !(r.cross && !includeCross);
+          const impAllowed = incImp && r.impChecked;
+          const filesInRow = [];
+          const folderPrefix = getFolderName(r, rule);
+          if (impAllowed) {
+            const fn = rule === 'FLAT'
+              ? `${r.yymmdd}_수입신고필증_${r.decl}.pdf`
+              : `${folderPrefix}/수입신고필증_${r.decl}.pdf`;
+            manifest.push({ zipPath: fn, url: `./samples/imp_${r.decl}.pdf` });
+            filesInRow.push(`수입신고필증_${r.decl}.pdf`);
+          }
+          if (taxAllowed) {
+            const fn = rule === 'FLAT'
+              ? `${r.yymmdd}_세금계산서_${r.decl}.pdf`
+              : `${folderPrefix}/세금계산서_${r.decl}.pdf`;
+            manifest.push({ zipPath: fn, url: `./samples/tax_${r.decl}.pdf` });
+            filesInRow.push(`세금계산서_${r.decl}.pdf`);
+          }
+          if (filesInRow.length > 0) {
+            folderGroups.push({ row: r, folderPrefix, filesInRow });
+          }
+        }
+        return { manifest, folderGroups, rowCount: visible.length, rule };
+      }
+
+      function renderModalPreview() {
+        const { manifest, folderGroups, rowCount, rule } = buildPackageManifest();
+        const prev = document.getElementById('dir-preview');
+        const activePeriodBtn = document.querySelector('.btn-period.active');
+        const pLabel = (activePeriodBtn ? activePeriodBtn.dataset.label : '2026년 2기 예정').replace(/\s+/g, '');
+        const zipName = `수입부가세_증빙패키지_${pLabel}_(주)대한무역.zip`;
+
+        let html = `<div><strong>${zipName}</strong> (선택 ${rowCount}건 / 총 ${manifest.length}개 파일 수록 예정)</div>`;
+        if (document.getElementById('inc-xlsx').checked) {
+          html += `<div class="dir-row">├─ 00_수입부가세_증빙패키지_요약명세서.xlsx</div>`;
+        }
+        if (rule === 'FLAT') {
+          for (const item of manifest.filter((m) => m.zipPath.endsWith('.pdf'))) {
+            html += `<div class="dir-row">├─ ${item.zipPath}</div>`;
+          }
+        } else {
+          for (const g of folderGroups) {
+            const tag = g.row.vat === 0 ? ' (면세 · 부가세 0원)' : (g.row.cross ? ` (${g.row.issue} 익월납부 자동매칭)` : ` (세액 ${fmtNum(g.row.vat)}원)`);
+            html += `<div class="dir-row">├─ ${g.folderPrefix}/</div>`;
+            html += `<div class="dir-row sub">└─ ${g.filesInRow.join(' &nbsp;/&nbsp; ')}${tag}</div>`;
+          }
+        }
+        if (manifest.length === 0) {
+          html += `<div class="dir-row" style="color:#c00;">※ 선택된 서식이 없습니다. 최소 1개 이상의 파일 또는 행을 체크해 주세요.</div>`;
+        }
+        prev.innerHTML = html;
+        document.getElementById('modal-dl-msg').textContent =
+          `* 선택 건수: 총 ${rowCount}건 / 수록 파일 ${manifest.length}개 (클릭 시 실제 샘플 ZIP 파일 즉시 다운로드)`;
+      }
+
+      async function downloadZipFromEntries(items, zipFilename, statusEl) {
+        if (items.length === 0) {
+          alert('다운로드할 선택 항목이 없습니다.');
+          return;
+        }
+        const origTxt = statusEl ? statusEl.textContent : '';
+        if (statusEl) statusEl.textContent = `* 가상 샘플 파일 ${items.length}개를 불러와 ZIP으로 묶는 중...`;
+        try {
+          const fetched = await Promise.all(
+            items.map(async (item) => {
+              const resp = await fetch(item.url);
+              if (!resp.ok) throw new Error(`HTTP ${resp.status} for ${item.url}`);
+              const buf = await resp.arrayBuffer();
+              return { name: item.zipPath, data: new Uint8Array(buf) };
+            })
+          );
+          const blob = createZipBlob(fetched);
+          triggerDownloadBlob(blob, zipFilename);
+          if (statusEl) {
+            statusEl.textContent = `✓ 완료! ${zipFilename} (${fetched.length}개 파일, ${(blob.size / 1024).toFixed(1)} KB) 다운로드가 시작되었습니다.`;
+          }
+        } catch (err) {
+          console.error(err);
+          if (statusEl) statusEl.textContent = origTxt;
+          alert('로컬 file:// 환경에서는 브라우저 보안상 fetch가 제한될 수 있습니다. GitHub Pages 또는 로컬 웹서버 URL에서 실행해 주세요.');
+        }
+      }
+
+      // Bind Top-Level Controls
+      const dialog = document.getElementById('pkg-modal');
+      document.getElementById('btn-open-pkg-modal').addEventListener('click', () => {
+        renderModalPreview();
+        if (!dialog.open) dialog.showModal();
+      });
+      document.getElementById('btn-close-modal').addEventListener('click', () => dialog.close());
+      document.getElementById('btn-cancel-modal').addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', (e) => {
+        const r = dialog.getBoundingClientRect();
+        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) {
+          dialog.close();
+        }
+      });
+
+      document.querySelectorAll('.btn-period').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.btn-period').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById('start-dt').value = btn.dataset.start;
+          document.getElementById('end-dt').value = btn.dataset.end;
+          document.getElementById('summary-heading').textContent =
+            `조회 집계 내역 (${btn.dataset.label} : ${btn.dataset.start} ~ ${btn.dataset.end})`;
+          if (dialog.open) renderModalPreview();
+        });
+      });
+
+      document.getElementById('tax-filter').addEventListener('change', renderGridAndSummary);
+      document.getElementById('chk-cross').addEventListener('change', renderGridAndSummary);
+      document.getElementById('folder-rule-inline').addEventListener('change', (e) => {
+        setFolderRule(e.target.value);
+        renderGridAndSummary();
+      });
+      document.querySelectorAll('input[name="pkgFolderRule"]').forEach((r) => {
+        r.addEventListener('change', () => {
+          if (r.checked) {
+            setFolderRule(r.value);
+            renderGridAndSummary();
+          }
+        });
+      });
+      ['inc-imp', 'inc-tax', 'inc-xlsx'].forEach((id) => {
+        document.getElementById(id).addEventListener('change', renderModalPreview);
+      });
+
+      document.getElementById('chk-all').addEventListener('change', (e) => {
+        const v = e.target.checked;
+        getVisibleRows().forEach((r) => { r.selected = v; });
+        renderGridAndSummary();
+      });
+      document.getElementById('chk-all-imp').addEventListener('change', (e) => {
+        const v = e.target.checked;
+        getVisibleRows().forEach((r) => { r.impChecked = v; });
+        renderGridAndSummary();
+      });
+      document.getElementById('chk-all-tax').addEventListener('change', (e) => {
+        const v = e.target.checked;
+        getVisibleRows().forEach((r) => { if (r.vat > 0) r.taxChecked = v; });
+        renderGridAndSummary();
+      });
+
+      document.getElementById('vat-search-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        renderGridAndSummary();
+      });
+      document.getElementById('btn-reset-form').addEventListener('click', () => {
+        document.getElementById('tax-filter').value = 'ALL';
+        document.getElementById('decl-no').value = '';
+        document.getElementById('bl-no').value = '';
+        document.getElementById('chk-cross').checked = true;
+        setFolderRule('DATE_KRW');
+        state.forEach((r) => { r.selected = true; r.impChecked = true; r.taxChecked = r.vat > 0; });
+        document.getElementById('chk-all').checked = true;
+        document.getElementById('chk-all-imp').checked = true;
+        document.getElementById('chk-all-tax').checked = true;
+        renderGridAndSummary();
+      });
+
+      document.getElementById('btn-excel-summary').addEventListener('click', () => {
+        const a = document.createElement('a');
+        a.href = './samples/summary_2026_2q_pre.xlsx';
+        a.download = '00_수입부가세_증빙패키지_요약명세서.xlsx';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      });
+
+      document.getElementById('btn-dl-imp-only').addEventListener('click', () => {
+        const visible = getVisibleRows().filter((r) => r.selected && r.impChecked);
+        const items = visible.map((r) => ({
+          zipPath: `수입신고필증_${r.decl}.pdf`,
+          url: `./samples/imp_${r.decl}.pdf`
+        }));
+        downloadZipFromEntries(items, '수입신고필증_일괄_(주)대한무역.zip', document.getElementById('live-status'));
+      });
+
+      document.getElementById('btn-dl-tax-only').addEventListener('click', () => {
+        const includeCross = document.getElementById('chk-cross').checked;
+        const visible = getVisibleRows().filter((r) => r.selected && r.taxChecked && r.vat > 0 && !(r.cross && !includeCross));
+        const items = visible.map((r) => ({
+          zipPath: `세금계산서_${r.decl}.pdf`,
+          url: `./samples/tax_${r.decl}.pdf`
+        }));
+        downloadZipFromEntries(items, '수입세금계산서_일괄_(주)대한무역.zip', document.getElementById('live-status'));
+      });
+
+      document.getElementById('btn-trigger-zip').addEventListener('click', () => {
+        const { manifest } = buildPackageManifest();
+        const activePeriodBtn = document.querySelector('.btn-period.active');
+        const pLabel = (activePeriodBtn ? activePeriodBtn.dataset.label : '2026년 2기 예정').replace(/\s+/g, '');
+        const zipName = `수입부가세_증빙패키지_${pLabel}_(주)대한무역.zip`;
+        downloadZipFromEntries(manifest, zipName, document.getElementById('modal-dl-msg'));
+      });
+
+      // Expose createZipBlob briefly for automated verification if needed
+      window.__demoCreateZipBlob = createZipBlob;
+      renderGridAndSummary();
+    })();
+  </script>
+</body>
+</html>
